@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Allow @eslint/js 9.x so ESLint 9 installations resolve without a peer-dependency loop.
+
 ## 0.2.2
 
 - Require Node.js 22.18.0 or newer, where type stripping for `.ts` ESLint configs is available.

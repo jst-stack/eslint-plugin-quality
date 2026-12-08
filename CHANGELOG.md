@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Restore @stylistic/eslint-plugin 5.x so it dedupes with @antfu/eslint-config and does not redefine the style plugin in generated apps.
+
 ## 0.2.3
 
 - Allow @eslint/js 9.x so ESLint 9 installations resolve without a peer-dependency loop.

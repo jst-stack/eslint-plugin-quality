@@ -1,6 +1,6 @@
 {
 	"name": "@jst-stack/eslint-plugin-quality",
-	"version": "0.2.4",
+	"version": "1.0.0",
 	"description": "Strict, composable TypeScript and React source-quality rules.",
 	"type": "module",
 	"license": "MIT",
@@ -26,8 +26,10 @@
 		"audit:development": "node scripts/audit-development.mjs --production-level=moderate",
 		"audit:development:sync": "node scripts/sync-development-advisories.mjs --write --production-level=moderate",
 		"test": "node --test",
-		"check": "npm run lint && npm test && npm pack --dry-run",
-		"prepublishOnly": "npm run check"
+		"test:fixtures": "node --test test/fixtures.test.mjs",
+		"check": "npm run lint && npm run check:policy && npm test && npm pack --dry-run",
+		"prepublishOnly": "npm run check",
+		"check:policy": "node scripts/check-policy.mjs"
 	},
 	"publishConfig": {
 		"access": "public"

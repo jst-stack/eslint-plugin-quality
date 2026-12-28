@@ -1,5 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { relative as relativePath, resolve, sep } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { defaultQualityPolicy } from '../src/configs/qualityPolicy.config.mjs'
@@ -19,7 +19,7 @@ export async function checkPolicyConsistency(root = SOURCE_ROOT) {
 	const failures = []
 	const policyFile = resolve(ROOT, POLICY_FILE)
 	for (const file of await listSourceFiles(root)) {
-		const relative = file.slice(root.length + 1)
+		const relative = relativePath(root, file).split(sep).join('/')
 		if (file === policyFile) {
 			continue
 		}

@@ -1,0 +1,90 @@
+[
+  {
+    "rule": "no-module-side-effect",
+    "outcome": "error",
+    "input": "const timer = setInterval(() => {\n\trefresh()\n}, 1000)\nexport { timer }"
+  },
+  {
+    "rule": "no-async-effect-race",
+    "outcome": "error",
+    "input": "import { useEffect, useState } from 'react'\nexport function useOrders() {\n\tconst [orders, setOrders] = useState([])\n\tuseEffect(async () => {\n\t\tsetOrders(await loadOrders())\n\t}, [])\n\treturn orders\n}"
+  },
+  {
+    "rule": "no-async-effect-race",
+    "outcome": "allowed",
+    "input": "import { useEffect, useState } from 'react'\nexport function useOrders() {\n\tconst [orders, setOrders] = useState([])\n\tuseEffect(() => {\n\t\tconst controller = new AbortController()\n\t\tloadOrders(controller.signal).then(setOrders)\n\t\treturn () => controller.abort()\n\t}, [])\n\treturn orders\n}"
+  },
+  {
+    "rule": "no-async-component",
+    "outcome": "error",
+    "input": "async function Dashboard() {\n\treturn null\n}"
+  },
+  {
+    "rule": "no-async-component",
+    "outcome": "allowed",
+    "input": "async function loadDashboard() {\n\treturn null\n}"
+  },
+  {
+    "rule": "no-complex-workflow",
+    "outcome": "error",
+    "input": "export async function checkout(order) {\n\tawait validate(order)\n\tawait reserve(order)\n\tif (!order.id) {\n\t\tawait retry(order)\n\t}\n\tif (order.discount) {\n\t\tawait apply(order)\n\t}\n\tif (order.coupon) {\n\t\tawait applyCoupon(order)\n\t}\n\treturn await confirm(order)\n}"
+  },
+  {
+    "rule": "no-shared-state-mutation",
+    "outcome": "error",
+    "input": "import { useOrdersStore } from '../model/orders.store'\nexport function reset() {\n\tconst store = useOrdersStore()\n\tif (store) {\n\t\tstore.count = 0\n\t}\n\treturn store\n}"
+  },
+  {
+    "rule": "no-shared-state-mutation",
+    "outcome": "allowed",
+    "input": "import { useOrdersStore } from '../model/orders.store'\nexport function reset() {\n\tconst store = useOrdersStore()\n\treturn { ...store, count: 0 }\n}"
+  },
+  {
+    "rule": "no-direct-runtime-effect",
+    "outcome": "error",
+    "input": "export function save(value) {\n\twindow.localStorage.setItem('value', value)\n}"
+  },
+  {
+    "rule": "no-direct-runtime-effect",
+    "outcome": "allowed",
+    "input": "export function createStorage(adapter) {\n\treturn adapter.setItem('value', 'x')\n}",
+    "filename": "src/shared/storage/storage.adapter.ts"
+  },
+  {
+    "rule": "no-dangerous-html",
+    "outcome": "error",
+    "input": "export function Html({ markup }) {\n\treturn <div dangerouslySetInnerHTML={{ __html: markup }} />\n}"
+  },
+  {
+    "rule": "no-dangerous-html",
+    "outcome": "allowed",
+    "input": "export function Text({ value }) {\n\treturn <div>{value}</div>\n}"
+  },
+  {
+    "rule": "no-flag-prop-combinations",
+    "outcome": "error",
+    "input": "export function Button({ primary, danger }) {\n\treturn <button type=\"button\" />\n}",
+    "filename": "src/shared/ui/button.component.tsx",
+    "options": [
+      {
+        "names": [
+          "primary",
+          "danger"
+        ]
+      }
+    ]
+  },
+  {
+    "rule": "no-heavy-render-work",
+    "outcome": "error",
+    "input": "function Dashboard({ items }) {\n\treturn items.reduce((sum, item) => sum + item.value, 0)\n}",
+    "filename": "src/features/orders/ui/orders.component.tsx",
+    "options": [
+      {
+        "methods": [
+          "reduce"
+        ]
+      }
+    ]
+  }
+]

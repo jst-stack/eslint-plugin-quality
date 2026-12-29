@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+
+- Ship six default-on quality profiles (core, react, runtime, architecture, security, accessibility) with a fixture corpus and a policy consistency gate.
+
 ## 0.2.4
 
 - Restore @stylistic/eslint-plugin 5.x so it dedupes with @antfu/eslint-config and does not redefine the style plugin in generated apps.

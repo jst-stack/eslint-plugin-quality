@@ -1,0 +1,53 @@
+[
+  {
+    "rule": "modal-dialog",
+    "outcome": "allowed",
+    "input": "export function Dialog({ onClose }) {\n\treturn <dialog open aria-label=\"Settings\" onKeyDown={() => close(onClose)}><input autoFocus /></dialog>\n}"
+  },
+  {
+    "rule": "modal-dialog",
+    "outcome": "error",
+    "input": "export function SettingsModal({ onClose }) {\n\treturn <div role=\"dialog\"><input /></div>\n}",
+    "filename": "src/features/settings/ui/settings.component.tsx"
+  },
+  {
+    "rule": "modal-dialog",
+    "outcome": "error",
+    "input": "export function SettingsDialog({ title }) {\n\treturn <div aria-label={title}><span /></div>\n}",
+    "filename": "src/features/settings/ui/settings.component.tsx"
+  },
+  {
+    "rule": "modal-dialog",
+    "outcome": "error",
+    "input": "export function SettingsDialog({ onClose, title }) {\n\treturn <div aria-label={title} onKeyDown={handleEscape}><input autoFocus /></div>\n}",
+    "filename": "src/features/settings/ui/settings.component.tsx"
+  },
+  {
+    "rule": "modal-dialog",
+    "outcome": "allowed",
+    "input": "export function SettingsDialog({ onClose, title }) {\n\treturn <div aria-label={title} onKeyDown={event => event.key === 'Escape' && onClose()} focusTrap><input /></div>\n}",
+    "filename": "src/features/settings/ui/settings.component.tsx"
+  },
+  {
+    "rule": "modal-dialog",
+    "outcome": "allowed",
+    "input": "export function Menu() {\n\treturn <div role=\"menu\"><button type=\"button\">Open</button></div>\n}",
+    "filename": "src/features/settings/ui/menu.component.tsx"
+  },
+  {
+    "rule": "modal-dialog",
+    "outcome": "allowed",
+    "input": "export function Tip() {\n\treturn <span role=\"tooltip\">Saved</span>\n}",
+    "filename": "src/features/settings/ui/tip.component.tsx"
+  },
+  {
+    "rule": "no-unexplained-disable",
+    "outcome": "error",
+    "input": "// eslint-disable-next-line no-console\nexport const value = 1"
+  },
+  {
+    "rule": "no-unexplained-disable",
+    "outcome": "allowed",
+    "input": "// eslint-disable-next-line no-console -- required CLI output\nconsole.log(1)"
+  }
+]

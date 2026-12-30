@@ -1,15 +1,12 @@
-# `quality/no-unexplained-disable`
+<!-- docs:generated:package-rule-projection -->
+# quality/no-unexplained-disable
 
-Requires every ESLint suppression directive (`eslint-disable`, `eslint-disable-next-line`, `eslint-disable-line`) to carry a `-- a concrete reason` description.
+Require a concrete reason for every ESLint suppression and reject file-wide disables.
 
-An unexplained disable hides the reason the rule exists. Record the reason inline, or for a recurring case add a scoped exception with an owner, reason, and expiry in `jst-exceptions.json`.
+- Identifier: quality/no-unexplained-disable
+- Prohibition: An ESLint suppression without a reason, or a file-wide disable.
+- Repair command: npm run lint
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/quality-rules.md#qualityno-unexplained-disable
+- Owning package: @jst-stack/eslint-plugin-quality
 
-```ts
-// invalid: no reason
-// eslint-disable-next-line quality/no-dangerous-html
-
-// valid: the reason is concrete
-// eslint-disable-next-line quality/no-dangerous-html -- sanitized by sanitizeHtml before render
-```
-
-Related: `jst/disable-directive` rejects a suppression whose rule is mandatory; `jst-exceptions.json` is the only permitted relief.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

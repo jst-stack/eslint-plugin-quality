@@ -1,11 +1,12 @@
-# `no-direct-runtime-effect`
+<!-- docs:generated:package-rule-projection -->
+# quality/no-direct-runtime-effect
 
-Keeps direct browser runtime calls (storage, cookies, geolocation, media) behind an adapter so they can be replaced in tests and SSR.
+Keep direct browser runtime access out of components and models.
 
-```ts
-// invalid
-export function save(value) { window.localStorage.setItem('value', value) }
+- Identifier: quality/no-direct-runtime-effect
+- Prohibition: Direct access to a browser global from a component or model.
+- Repair command: npm run lint
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/quality-rules.md#qualityno-direct-runtime-effect
+- Owning package: @jst-stack/eslint-plugin-quality
 
-// valid
-export function save(storage, value) { storage.setItem('value', value) }
-```
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

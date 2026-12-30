@@ -1,15 +1,12 @@
-# `modal-dialog`
+<!-- docs:generated:package-rule-projection -->
+# quality/modal-dialog
 
-Requires modal components and `role="dialog"`/`role="alertdialog"` elements to provide a focus primitive and an Escape close path.
+Require verifiable primitives for every custom dialog surface.
 
-```tsx
-// valid
-export function SettingsDialog({ title }) {
-	return <dialog aria-label={title}><span /></dialog>
-}
+- Identifier: quality/modal-dialog
+- Prohibition: A custom dialog surface without an accessible name, escape close, focus restore or native dialog element.
+- Repair command: npm run lint
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/quality-rules.md#qualitymodal-dialog
+- Owning package: @jst-stack/eslint-plugin-quality
 
-// invalid: no dialog semantics
-export function SettingsDialog({ title }) {
-	return <div aria-label={title}><span /></div>
-}
-```
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

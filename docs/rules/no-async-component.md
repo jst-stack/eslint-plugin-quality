@@ -1,20 +1,12 @@
-# `quality/no-async-component`
+<!-- docs:generated:package-rule-projection -->
+# quality/no-async-component
 
-Rejects `async` React components and components typed to return a `Promise`.
+Keep asynchronous orchestration out of React components.
 
-An async component suspends the render tree without a boundary, makes rejection handling impossible in the caller, and hides data loading inside the view layer. Move the orchestration to an action, store, view model, or service and pass the resolved data in as props.
+- Identifier: quality/no-async-component
+- Prohibition: An asynchronous React component body.
+- Repair command: npm run lint
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/quality-rules.md#qualityno-async-component
+- Owning package: @jst-stack/eslint-plugin-quality
 
-```tsx
-// invalid: the component awaits inside render
-export async function OrdersPage() {
-	const orders = await loadOrders()
-	return <OrderList orders={orders} />
-}
-
-// valid: data arrives through props
-export function OrdersPage({ orders }: OrdersPageProps) {
-	return <OrderList orders={orders} />
-}
-```
-
-Related: `quality/no-direct-runtime-effect`, `quality/no-async-effect-race`.
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

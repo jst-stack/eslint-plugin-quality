@@ -1,21 +1,12 @@
-# `quality/no-flag-prop-combinations`
+<!-- docs:generated:package-rule-projection -->
+# quality/no-flag-prop-combinations
 
-Rejects a `*Props` contract that declares more than the configured number of boolean variant props.
+Prefer one explicit variant or composition over combinations of boolean variant props.
 
-Several independent booleans (`isCompact`, `isPrimary`, `isLoading`, `hasIcon`) multiply into combinations nobody tests. Prefer one explicit `variant` prop, slots, or composition.
+- Identifier: quality/no-flag-prop-combinations
+- Prohibition: A component whose boolean variant props can combine freely.
+- Repair command: npm run lint
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/quality-rules.md#qualityno-flag-prop-combinations
+- Owning package: @jst-stack/eslint-plugin-quality
 
-```tsx
-// invalid: four independent booleans
-export interface ButtonProps {
-	isCompact?: boolean
-	isLoading?: boolean
-	isPrimary?: boolean
-	hasIcon?: boolean
-}
-
-// valid: one explicit variant
-export interface ButtonProps {
-	variant?: 'primary' | 'secondary'
-	size?: 'sm' | 'md'
-}
-```
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.

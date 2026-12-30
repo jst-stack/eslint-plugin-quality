@@ -1,13 +1,12 @@
-# `no-complex-workflow`
+<!-- docs:generated:package-rule-projection -->
+# quality/no-complex-workflow
 
-Rejects workflows that exceed the configured branch, depth, or statement limits. Split the workflow into named steps.
+Keep orchestration workflows small and single-purpose.
 
-```ts
-// invalid: deeply nested branching workflow
-export function submit(order) {
-	if (order.paid) { if (order.shipped) { if (order.refunded) { return 'closed' } } }
-	return 'open'
-}
-```
+- Identifier: quality/no-complex-workflow
+- Prohibition: A workflow that mixes several concerns or exceeds the complexity budget.
+- Repair command: npm run lint
+- Canonical entry: https://github.com/jst-stack/jst/blob/main/docs/reference/quality-rules.md#qualityno-complex-workflow
+- Owning package: @jst-stack/eslint-plugin-quality
 
-Limits come from the loaded quality policy (`limits.maxDepth`, `limits.maxStatements`).
+This page is generated from js-template/docs/reference/rules.catalog.json. Edit the catalog and run npm run docs:generate in the template repository.
